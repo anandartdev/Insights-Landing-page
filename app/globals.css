@@ -1,26 +1,468 @@
 @import "tailwindcss";
 
+/* ==========================================================================
+   Insights Marketers — design tokens
+   Brand core taken from insightsmarketers.com. Black is the dominant surface.
+   ========================================================================== */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Brand core (do not change) */
+  --ink: #0f0f0f;
+  --paper: #f6f6f6;
+  --accent: #01b396; /* the ONLY accent */
+
+  /* Extended blacks */
+  --ink-0: #080808;
+  --ink-2: #141414;
+  --ink-3: #1a1a1a;
+  --ink-4: #222222;
+
+  /* Neutrals */
+  --muted-1: #666666; /* secondary text on --paper only (5.3:1). Fails on black. */
+  --muted-4: #969696; /* secondary text on --ink (6.4:1) */
+  --muted-5: #bfbfbf; /* body-secondary on --ink (10.6:1) */
+
+  /* Accent shades */
+  --accent-deep: #00997f;
+  --accent-soft: #01b39614;
+  --accent-line: #01b39640;
+
+  /* Lines */
+  --hairline: color-mix(in oklab, var(--paper) 12%, transparent);
+  --hairline-strong: color-mix(in oklab, var(--paper) 22%, transparent);
+  --hairline-ink: color-mix(in oklab, var(--ink) 14%, transparent); /* for the light section */
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-reveal: cubic-bezier(0.75, 0, 0.25, 1);
+  --dur-fast: 0.2s;
+  --dur-med: 0.42s;
+  --dur-slow: 0.8s;
+
+  /* Type */
+  --fs-hero: clamp(3rem, 11vw, 8.125rem);
+  --fs-h2: clamp(2.5rem, 1.6rem + 4vw, 5.25rem);
+  --measure: 62ch;
+
+  /* Radius: square, like the main site */
+  --radius-sm: 8px;
+  --radius-pill: 100px;
+  --radius-card: 0px;
+
+  /* Layout */
+  --gutter: 20px;
+  --section-y: 64px;
+  --container: 1400px;
+  --nav-h: 60px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 768px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --gutter: 30px;
+    --section-y: 96px;
   }
 }
 
+/* Expose tokens to Tailwind utilities (bg-ink, text-accent, border-hairline …) */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-0: var(--ink-0);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-ink-4: var(--ink-4);
+  --color-paper: var(--paper);
+  --color-accent: var(--accent);
+  --color-accent-deep: var(--accent-deep);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-muted-1: var(--muted-1);
+  --color-muted-4: var(--muted-4);
+  --color-muted-5: var(--muted-5);
+  --color-hairline: var(--hairline);
+  --color-hairline-strong: var(--hairline-strong);
+  --color-hairline-ink: var(--hairline-ink);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: var(--ease-out);
+  --ease-reveal: var(--ease-reveal);
+
+  --radius-pill: var(--radius-pill);
+  --radius-sm: var(--radius-sm);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+
+html {
+  background: var(--ink);
+  color: var(--paper);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--nav-h);
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.6;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* One focus style for the whole page: 2px accent outline, 2px offset */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* On the light section accent fails contrast, so the ring switches to ink */
+.surface-paper :focus-visible {
+  outline-color: var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Type scale (6 sizes)
+   ========================================================================== */
+
+@layer components {
+  .t-hero {
+    font-family: var(--font-display);
+    font-size: var(--fs-hero);
+    font-weight: 800;
+    font-variation-settings: "opsz" 32; /* Inter Display cut */
+    text-transform: uppercase;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+  .t-h2 {
+    font-family: var(--font-display);
+    font-size: var(--fs-h2);
+    font-weight: 700;
+    font-variation-settings: "opsz" 32;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+  .t-h3 {
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+  .t-lead {
+    font-size: 20px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--muted-5);
+  }
+  .t-body {
+    font-size: 17px;
+    font-weight: 400;
+    line-height: 1.6;
+    max-width: var(--measure);
+  }
+  .t-eyebrow {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    line-height: 1.2;
+    color: var(--muted-4);
+  }
+  .surface-paper .t-eyebrow,
+  .surface-paper .t-lead {
+    color: var(--muted-1);
+  }
+
+  .container-page {
+    width: 100%;
+    max-width: var(--container);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+  .section {
+    padding-block: var(--section-y);
+    border-top: 1px solid var(--hairline);
+  }
+  .surface-paper {
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .sr-only-focusable:not(:focus):not(:focus-within) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ==========================================================================
+   accent-mark (signature, part 2). The JS timeline toggles .is-marked.
+   Without JS (or under reduced motion) the final state is rendered.
+   ========================================================================== */
+
+mark.accent-mark {
+  position: relative;
+  display: inline-block;
+  background: none;
+  color: var(--ink);
+  isolation: isolate;
+  padding-inline: 0.06em;
+  margin-inline: -0.06em;
+}
+mark.accent-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0.04em 0 0.02em;
+  background: var(--accent);
+  transform-origin: left center;
+  z-index: -1;
+}
+/* JS-driven state: JS adds .is-armed (hidden) then .is-marked (wiped in) */
+mark.accent-mark.is-armed {
+  color: inherit;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+mark.accent-mark.is-armed::before {
+  transform: scaleX(0);
+  transition: transform 0.6s var(--ease-out);
+}
+mark.accent-mark.is-armed.is-marked {
+  color: var(--ink);
+}
+mark.accent-mark.is-armed.is-marked::before {
+  transform: scaleX(1);
+}
+
+/* ==========================================================================
+   shine (primary CTA only). Sweep every 4s; hover pauses.
+   ========================================================================== */
+
+.btn-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.btn-shine::after {
+  content: "";
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: -120%;
+  width: 40%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 100%
+  );
+  transform: skewX(-20deg);
+  pointer-events: none;
+  animation: shine-move 4s var(--ease-reveal) infinite;
+  z-index: 1;
+}
+.btn-shine:hover::after,
+.btn-shine:focus-visible::after,
+.btn-shine[aria-busy="true"]::after,
+.btn-shine:disabled::after {
+  animation-play-state: paused;
+}
+@keyframes shine-move {
+  0% { left: -120%; }
+  25%, 100% { left: 140%; } /* sweep takes 1s, then rests 3s */
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-shine::after { display: none; }
+}
+
+/* Pulsing accent dot (WhatsApp / "Online now") */
+.ping-dot {
+  position: relative;
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+.ping-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: ping 2s var(--ease-out) infinite;
+}
+@keyframes ping {
+  0% { transform: scale(1); opacity: 0.7; }
+  70%, 100% { transform: scale(2.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ping-dot::after { display: none; }
+}
+
+/* Spinner for loading buttons */
+.btn-spinner {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ==========================================================================
+   Pre-paint gate. An inline script in <head> adds .motion-ok when motion is
+   allowed, so revealed text never flashes before GSAP sets its start state.
+   No JS → no class → everything visible. The script also removes the class
+   after 4s as a failsafe in case the bundle never runs.
+   ========================================================================== */
+.motion-ok [data-reveal] {
+  visibility: hidden;
+}
+
+/* Masked lines from SplitText: room for descenders inside the mask */
+[data-reveal] .line {
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+/* Hero scroll cue: dot travels down a hairline */
+.scroll-cue-dot {
+  animation: cue-drop 2.4s var(--ease-reveal) infinite;
+}
+@keyframes cue-drop {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(-50%, 58px); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue { display: none !important; }
+}
+
+/* Accordion: animate <details> height where the browser supports it
+   (Chromium 131+). Elsewhere it opens instantly, which is fine. */
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size var(--dur-med) var(--ease-out),
+      content-visibility var(--dur-med) allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
+  }
+}
+
+/* ==========================================================================
+   Talk panel (<dialog>): slides in from the right
+   ========================================================================== */
+dialog.talk-panel {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  width: min(480px, 100vw);
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--paper);
+  transform: translateX(100%);
+  transition:
+    transform var(--dur-med) var(--ease-out),
+    overlay var(--dur-med) allow-discrete,
+    display var(--dur-med) allow-discrete;
+}
+dialog.talk-panel[open] {
+  transform: translateX(0);
+}
+@starting-style {
+  dialog.talk-panel[open] { transform: translateX(100%); }
+}
+dialog.talk-panel::backdrop {
+  background: rgb(8 8 8 / 0);
+  transition:
+    background-color var(--dur-med) var(--ease-out),
+    overlay var(--dur-med) allow-discrete,
+    display var(--dur-med) allow-discrete;
+}
+dialog.talk-panel[open]::backdrop {
+  background: rgb(8 8 8 / 0.7);
+}
+@starting-style {
+  dialog.talk-panel[open]::backdrop { background: rgb(8 8 8 / 0); }
+}
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Floating WhatsApp: an accent ring pings once every 4s */
+.ping-ring::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  opacity: 0;
+  animation: ping-ring 4s var(--ease-out) infinite;
+}
+@keyframes ping-ring {
+  0% { transform: scale(1); opacity: 0.8; }
+  30%, 100% { transform: scale(1.5); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ping-ring::before { display: none; }
+}
+
+/* ==========================================================================
+   Hero entrance. Pure CSS so it starts at first paint, not at hydration:
+   on a mid-range Android the JS can take seconds, and the hero copy is the
+   LCP element. Gated by .motion-ok (set before paint), so reduced-motion and
+   no-JS visitors get the static final state.
+   ========================================================================== */
+.motion-ok .hero-in {
+  animation: hero-in var(--dur-slow) var(--ease-out) both;
+  animation-delay: var(--d, 0s);
+}
+@keyframes hero-in {
+  from { opacity: 0; transform: translateY(24px); }
+}
+/* H1 failsafe: if GSAP hasn't taken over 0.8s after first paint, show the
+   headline as-is (keeps LCP inside budget on slow phones). RevealText sees
+   it is already visible and skips the entrance. */
+.motion-ok #hero-h {
+  animation: hero-failsafe 0s 0.8s forwards;
+}
+@keyframes hero-failsafe {
+  to { visibility: visible; }
 }
