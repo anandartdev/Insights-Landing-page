@@ -7,6 +7,8 @@ import type { NextConfig } from "next";
  */
 const nextConfig: NextConfig = {
   output: "export",
+  // Set for GitHub Pages, which serves the site under /<repo>/ (see lib/base-path.ts)
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   // No image server in a static export: a custom loader points next/image at
   // pre-generated sizes (scripts/make-image-variants.py).
   images: { loader: "custom", loaderFile: "./lib/image-loader.ts" },

@@ -3,6 +3,7 @@
  * Rule: never invent stats, awards or client results. Anything marked
  * `TBC` is waiting for confirmation from the founders.
  */
+import { asset } from "@/lib/base-path";
 
 export const CONTACT = {
   phoneDisplay: "+91 70121 51014",
@@ -155,8 +156,8 @@ export const WORK = {
   // muted MP4 + a poster frame each). `href` is the reel on Instagram.
   reels: ["Dg-MbXZhO4R", "Dgm9zb-BXor", "DgAZShEhpa_", "DfrxL7SBQgH", "DfkTa6kIO48", "DfcSvvqhhKA"].map((code, i) => ({
     id: `reel-${i + 1}`,
-    src: `/media/reel-${i + 1}.mp4`,
-    poster: `/media/reel-${i + 1}.webp`,
+    src: asset(`/media/reel-${i + 1}.mp4`),
+    poster: asset(`/media/reel-${i + 1}.webp`),
     href: `https://www.instagram.com/reel/${code}/`,
     label: `Instagram reel ${i + 1} from Insights Marketers`,
   })),

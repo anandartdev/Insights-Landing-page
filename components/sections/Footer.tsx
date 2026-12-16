@@ -1,6 +1,7 @@
 import { FacebookIcon, InstagramIcon, LinkedInIcon } from "@/components/ui/Icons";
 import { Logo } from "@/components/ui/Logo";
 import { CONTACT, FOOTER } from "@/lib/content";
+import { asset } from "@/lib/base-path";
 
 const SOCIAL = [
   { label: "Instagram", href: CONTACT.social.instagram, Icon: InstagramIcon },
@@ -50,7 +51,7 @@ export function Footer() {
         <div className="container-page flex flex-wrap items-center justify-between gap-4 py-6 text-[13px] text-muted-4">
           <p>{FOOTER.copyright}</p>
           {/* Plain <a>: next/link would add router code to the main page for one footer link */}
-          <a href="/privacy/" className={LINK + " text-[13px] text-muted-4"}>
+          <a href={asset("/privacy/")} className={LINK + " text-[13px] text-muted-4"}>
             {FOOTER.privacy}
           </a>
         </div>
