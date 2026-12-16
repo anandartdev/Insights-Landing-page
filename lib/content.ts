@@ -42,7 +42,7 @@ export const HERO = {
   },
   secondaryCta: "WhatsApp Us",
   proof: [
-    { value: "12+", label: "brands partnered" },
+    { value: "60+", label: "brands partnered" },
     { value: "3", label: "core pillars" },
     { value: "2", label: "founders on every project" },
   ],
