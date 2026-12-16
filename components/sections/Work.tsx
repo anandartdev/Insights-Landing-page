@@ -15,7 +15,7 @@ export function Work() {
       <ReelSlider reels={[...WORK.reels]} />
 
       <div className="container-page mt-16 md:mt-24">
-        <Reveal as="ul" className="grid gap-px border border-hairline bg-hairline sm:grid-cols-2 lg:grid-cols-4">
+        <Reveal as="ul" className="grid gap-px border border-hairline bg-hairline sm:grid-cols-2">
           {WORK.cases.map((c) => (
             <li key={c.client} className="group flex flex-col bg-ink p-6 md:p-8">
               <ClientLogo src={c.logo} name={c.client} size={64} />

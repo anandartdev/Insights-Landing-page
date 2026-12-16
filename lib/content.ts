@@ -19,12 +19,6 @@ export const CONTACT = {
 } as const;
 
 export const NAV = {
-  links: [
-    { label: "Services", href: "#services" },
-    { label: "Work", href: "#work" },
-    { label: "Process", href: "#process" },
-    { label: "FAQ", href: "#faq" },
-  ],
   cta: "Get Proposal",
 } as const;
 
@@ -34,23 +28,24 @@ export const HERO = {
   headline: { before: "Your ", mark: "Growth", after: ". Our Business." },
   /** Message-match variants for Google Ads (?s=… or utm_term). Wired in Phase 5. */
   variants: {
-    web: { before: "Websites that ", mark: "sell", after: "." },
     brand: { before: "Brands people ", mark: "remember", after: "." },
     ads: { before: "Ads that bring ", mark: "enquiries", after: "." },
   },
   /** A/B alternates for later tests. */
   alternates: ["Be seen. Be chosen.", "Less noise. More business.", "Make your brand matter."],
   sublinePrefix: "A founder-led studio in Kerala for",
-  rotatingWords: ["Marketing", "Branding", "Websites", "Video", "Apps"],
-  tags: ["Marketing", "Branding", "Build"],
-  primaryCta: "Let's Grow Your Business",
+  rotatingWords: ["Marketing", "Branding", "Social Media", "Google Ads", "Content"],
+  tags: ["Marketing", "Branding", "Social Media"],
+  form: {
+    title: "Get your growth plan",
+    intro: "Tell us how to reach you and what you need help with.",
+  },
   secondaryCta: "WhatsApp Us",
   proof: [
     { value: "12+", label: "brands partnered" },
     { value: "3", label: "core pillars" },
     { value: "2", label: "founders on every project" },
   ],
-  scrollCue: "Scroll",
 } as const;
 
 export type Client = { name: string; logo?: string };
@@ -111,20 +106,20 @@ export const PAIN = {
 } as const;
 
 export const MARQUEE = {
-  items: ["Marketing", "Branding", "Build", "Mark your signature"],
-  srText: "Marketing, branding, build. Mark your signature.",
+  items: ["Marketing", "Branding", "Social Media", "Mark your signature"],
+  srText: "Marketing, branding, social media. Mark your signature.",
 } as const;
 
 export const SERVICES = {
   eyebrow: "02 — Services",
-  title: { before: "Three disciplines, run as ", mark: "one", after: "." },
+  title: { before: "Two disciplines, run as ", mark: "one", after: "." },
   cta: "Find the Right Strategy",
   pillars: [
     {
       id: "marketing",
       name: "Marketing",
       tagline: "Campaigns that convert.",
-      items: ["Social Media Marketing", "SEO", "Google Ads (SEM)", "Content Marketing"],
+      items: ["Social Media Marketing", "Google Ads (SEM)", "SEO", "Content Marketing", "Video Production"],
       cover: "/images/projects/performance-marketing-cover.webp",
       coverAlt: "Performance marketing campaign dashboard for an Insights Marketers client",
     },
@@ -135,14 +130,6 @@ export const SERVICES = {
       items: ["Corporate Branding & Identity", "Packaging Design", "Graphic Design"],
       cover: "/images/projects/brand-identity.webp",
       coverAlt: "Brand identity system designed by Insights Marketers",
-    },
-    {
-      id: "build",
-      name: "Build",
-      tagline: "Platforms built to scale.",
-      items: ["Website Development", "Video Production", "App Development", "Automations", "Custom Software"],
-      cover: "/images/projects/web-app-development.webp",
-      coverAlt: "Web app built by Insights Marketers shown on desktop and mobile",
     },
   ],
 } as const;
@@ -160,10 +147,8 @@ export const WORK = {
     label: `Instagram reel ${i + 1} from Insights Marketers`,
   })),
   cases: [
-    { client: "Beyond Borders", logo: "/images/clients/beyond-borders.webp", tags: ["Web App", "Performance Marketing", "SMM"], years: "TBC" },
+    { client: "Beyond Borders", logo: "/images/clients/beyond-borders.webp", tags: ["Performance Marketing", "SMM"], years: "TBC" },
     { client: "Arena Animation (4 centres)", logo: "/images/clients/arena-animation-thrissur.webp", tags: ["Social Media Management"], years: "TBC" },
-    { client: "IKON Engineering", logo: "/images/clients/ikon-engineering.webp", tags: ["Website"], years: "TBC" },
-    { client: "Dezwell", logo: "/images/clients/dezwell.webp", tags: ["Website"], years: "TBC" },
   ],
   cta: "Let's Talk About Your Brand",
 } as const;
@@ -186,9 +171,9 @@ export const WHY = {
     },
     {
       id: "team",
-      label: "One team, 12 disciplines",
-      heading: "Marketing, branding and build under one roof.",
-      body: "So the ads, the brand and the website all agree.",
+      label: "One team, 8 disciplines",
+      heading: "Marketing and branding under one roof.",
+      body: "So your ads, your content and your brand all say the same thing.",
     },
     {
       id: "industries",
@@ -220,7 +205,7 @@ export const PROCESS = {
   steps: [
     { name: "Discover", body: "Your business, customers, competitors and goals." },
     { name: "Strategise", body: "A roadmap around your objectives and budget." },
-    { name: "Execute", body: "Campaigns, creative and digital builds brought to life." },
+    { name: "Execute", body: "Campaigns, creative and content brought to life." },
     { name: "Optimise", body: "Measure, refine and improve every month." },
   ],
 } as const;
@@ -239,7 +224,7 @@ export const CONTACT_SECTION = {
     service: {
       label: "Service needed",
       placeholder: "Choose one",
-      options: ["Marketing", "Branding", "Website", "Video", "App", "Not sure"],
+      options: ["Marketing", "Branding", "Both", "Not sure"],
     },
     message: { label: "Message", optional: "Optional" },
     submit: "Get My Growth Plan",
@@ -266,8 +251,8 @@ export const FAQ = {
       a: "Yes. Most of our clients are growing Kerala businesses and institutes.",
     },
     {
-      q: "Can you handle our entire digital presence?",
-      a: "Yes: marketing, branding, website, video and apps, under one team.",
+      q: "Can you handle both our marketing and our branding?",
+      a: "Yes: social media, Google Ads, SEO, content, video and brand identity, under one team.",
     },
     {
       q: "Who will manage my project?",

@@ -7,7 +7,7 @@ import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { CLIENTS, CONTACT, HERO } from "@/lib/content";
 import { MEDIA } from "@/lib/media";
 import { HeroHeadline } from "./HeroHeadline";
-import { HeroMark } from "./HeroMark";
+import { LeadForm } from "./LeadForm";
 
 /** Load choreography (seconds): badge → headline chars → copy & CTAs → proof. */
 const T = { badge: 0, headline: 0.1, copy: 0.5, proof: 0.8 } as const;
@@ -31,16 +31,10 @@ export function Hero() {
         <div className="absolute inset-0 bg-ink-0/70" />
       </div>
 
-      {/* Copy left, logo mark right from lg; stacked and centred below that (mark on top) */}
-      <div className="container-page flex flex-1 flex-col items-center justify-center py-12 text-center md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:text-left">
-        {/* The logo's H in the accent colour. One element, moved by order */}
-        <HeroMark
-          className="hero-in mb-6 w-[88px] lg:order-2 lg:mb-0 lg:w-[clamp(190px,20vw,290px)] lg:[@media(max-height:760px)]:w-[190px]"
-          style={d(T.badge)}
-        />
-
-        {/* At lg the headline shares the row with the mark, so it steps down to stay on two lines */}
-        <div className="flex w-full flex-col items-center lg:order-1 lg:items-start lg:[&_#hero-h]:text-[clamp(3rem,6.2vw,6.25rem)]">
+      {/* Copy left, lead form right from lg; stacked and centred below that (form under the copy) */}
+      <div className="container-page flex flex-1 flex-col items-center justify-center gap-12 py-12 text-center md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-16 lg:text-left">
+        {/* At lg the headline shares the row with the form, so it steps down to stay on two lines */}
+        <div className="flex w-full flex-col items-center lg:items-start lg:[&_#hero-h]:text-[clamp(3rem,5.4vw,5.5rem)]">
           <div className="hero-in mb-8" style={d(T.badge)}>
             <p className="bg-paper px-3 py-2 text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-ink">
               {HERO.badge}
@@ -63,14 +57,18 @@ export function Hero() {
             </ul>
 
             <div className="hero-in mt-12 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 lg:justify-start" style={d(T.copy + 0.16)}>
-              <Button variant="accent" size="lg" arrow href="#contact">
-                {HERO.primaryCta}
-              </Button>
               <Button variant="outline" size="lg" dot icon={<WhatsAppIcon />} href={CONTACT.whatsappHref} target="_blank" rel="noopener">
                 {HERO.secondaryCta}
               </Button>
             </div>
           </div>
+        </div>
+
+        {/* The ad's conversion point: visible on load from lg, right under the copy on phones */}
+        <div id="hero-form" className="hero-in w-full max-w-[440px] border border-hairline bg-ink-2/90 p-6 text-left backdrop-blur-sm md:p-8" style={d(T.copy + 0.24)}>
+          <h2 className="t-h3 mb-2">{HERO.form.title}</h2>
+          <p className="mb-6 text-[15px] leading-snug text-muted-5">{HERO.form.intro}</p>
+          <LeadForm variant="hero" idPrefix="hero" />
         </div>
       </div>
 
@@ -105,14 +103,6 @@ export function Hero() {
               )}
           </ul>
         </div>
-      </div>
-
-      {/* Scroll cue: hidden on short screens and under reduced motion */}
-      <div aria-hidden="true" className="scroll-cue absolute bottom-32 right-[var(--gutter)] hidden flex-col items-center gap-3 lg:flex [@media(max-height:760px)]:hidden">
-        <span className="t-eyebrow [writing-mode:vertical-rl]">{HERO.scrollCue}</span>
-        <span className="relative h-16 w-px bg-hairline-strong">
-          <span className="scroll-cue-dot absolute left-1/2 top-0 size-1.5 -translate-x-1/2 rounded-full bg-paper" />
-        </span>
       </div>
     </section>
   );

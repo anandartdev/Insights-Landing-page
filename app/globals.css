@@ -352,20 +352,6 @@ mark.accent-mark.is-armed.is-marked::before {
   margin-bottom: -0.08em;
 }
 
-/* Hero scroll cue: dot travels down a hairline */
-.scroll-cue-dot {
-  animation: cue-drop 2.4s var(--ease-reveal) infinite;
-}
-@keyframes cue-drop {
-  0% { transform: translate(-50%, 0); opacity: 0; }
-  15% { opacity: 1; }
-  80% { opacity: 1; }
-  100% { transform: translate(-50%, 58px); opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-cue { display: none !important; }
-}
-
 /* Accordion: animate <details> height where the browser supports it
    (Chromium 131+). Elsewhere it opens instantly, which is fine. */
 @supports (interpolate-size: allow-keywords) {

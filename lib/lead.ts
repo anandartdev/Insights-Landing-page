@@ -85,7 +85,7 @@ export function captureAttribution(): Attribution {
 
 export class LeadSubmitError extends Error {}
 
-export async function submitLead(values: LeadValues, attribution: Attribution, form: "full" | "panel") {
+export async function submitLead(values: LeadValues, attribution: Attribution, form: "full" | "panel" | "hero") {
   const endpoint = process.env.NEXT_PUBLIC_LEAD_ENDPOINT;
   const payload = {
     name: values.name?.trim(),

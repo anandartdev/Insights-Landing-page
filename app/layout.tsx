@@ -26,9 +26,9 @@ const GTM_ID = process.env.NEXT_PUBLIC_GTM_ID;
 /** Where the page is hosted. Used for absolute share/canonical URLs. */
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.insightsmarketers.com";
 
-const TITLE = "Insights Marketers | Founder-led marketing, branding & build studio in Kerala";
+const TITLE = "Insights Marketers | Founder-led marketing & branding studio in Kerala";
 const DESCRIPTION =
-  "A founder-led studio in Kerala for marketing, branding, websites, video and apps. You work with us, not an account manager.";
+  "A founder-led studio in Kerala for marketing and branding: social media, Google Ads, SEO, content and brand identity. You work with us, not an account manager.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -69,7 +69,7 @@ const businessJsonLd = {
   ],
   address: { "@type": "PostalAddress", addressRegion: "Kerala", addressCountry: "IN" },
   areaServed: ["Kerala", "Bengaluru"],
-  knowsAbout: ["Digital marketing", "Google Ads", "SEO", "Social media marketing", "Branding", "Website development", "Video production", "App development"],
+  knowsAbout: ["Digital marketing", "Google Ads", "SEO", "Social media marketing", "Content marketing", "Video production", "Branding", "Brand identity"],
   sameAs: [CONTACT.social.instagram, CONTACT.social.linkedin, CONTACT.social.facebook],
 };
 

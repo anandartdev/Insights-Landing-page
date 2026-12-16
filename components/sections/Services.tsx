@@ -6,7 +6,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { SERVICES } from "@/lib/content";
 import { MEDIA } from "@/lib/media";
 
-/** Three pillar cards: a sticky stack on desktop, plain stacked cards on mobile. */
+/** Pillar cards: a sticky stack on desktop, plain stacked cards on mobile. */
 export function Services() {
   return (
     <section id="services" aria-labelledby="services-h" className="section relative isolate overflow-clip bg-ink-2">
@@ -30,7 +30,7 @@ export function Services() {
               className="grid overflow-hidden border border-hairline bg-ink-3 lg:grid-cols-2 [@media(min-width:1024px)_and_(min-height:760px)]:sticky [@media(min-width:1024px)_and_(min-height:760px)]:top-[calc(var(--nav-h)+24px+var(--stack-i)*16px)]"
             >
               <div className="flex flex-col p-6 md:p-12">
-                <p className="t-eyebrow mb-6">[ {String(i + 1).padStart(2, "0")} / 03 ]</p>
+                <p className="t-eyebrow mb-6">[ {String(i + 1).padStart(2, "0")} / {String(SERVICES.pillars.length).padStart(2, "0")} ]</p>
                 <h3 className="font-display text-[40px] font-bold leading-none tracking-[-0.03em] [font-variation-settings:'opsz'_32] md:text-[56px]">
                   {p.name}
                 </h3>

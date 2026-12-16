@@ -13,8 +13,11 @@ import { track } from "@/lib/track";
 
 type Status = "idle" | "submitting" | "success" | "error";
 
-const FIELDS: Record<"full" | "panel", readonly LeadField[]> = {
+type Variant = "full" | "panel" | "hero";
+
+const FIELDS: Record<Variant, readonly LeadField[]> = {
   full: ["name", "phone", "business", "service", "message"],
+  hero: ["name", "phone", "service"],
   panel: ["name", "phone"],
 };
 
@@ -30,7 +33,8 @@ function readValues(form: HTMLFormElement): LeadValues {
 
 /**
  * Lead form. `variant="full"` is the contact section; `variant="panel"` is the
- * short Name + Phone form in the Talk panel. Validates on blur, re-checks as
+ * short Name + Phone form in the Talk panel; `variant="hero"` is the
+ * above-the-fold Name + Phone + Service card for ad traffic. Validates on blur, re-checks as
  * you fix a field, and focuses the first problem on submit.
  */
 export function LeadForm({
@@ -39,7 +43,7 @@ export function LeadForm({
   className = "",
   autoFocus = false,
 }: {
-  variant?: "full" | "panel";
+  variant?: Variant;
   idPrefix?: string;
   className?: string;
   autoFocus?: boolean;
@@ -130,12 +134,14 @@ export function LeadForm({
       onSubmit={onSubmit}
       onBlur={onBlur}
       onInput={onInput}
-      aria-label={variant === "full" ? "Get your growth plan" : "Request a call back"}
+      aria-label={variant === "panel" ? "Request a call back" : "Get your growth plan"}
       // Without JS the browser posts straight to the endpoint
       action={process.env.NEXT_PUBLIC_LEAD_ENDPOINT}
       method="post"
       className={
-        "flex flex-col gap-6 " + (variant === "full" ? "border border-hairline bg-ink-2 p-6 md:p-12 " : "") + className
+        "flex flex-col " +
+        (variant === "full" ? "gap-6 border border-hairline bg-ink-2 p-6 md:p-12 " : variant === "hero" ? "gap-4 " : "gap-6 ") +
+        className
       }
     >
       {status === "error" && (
@@ -169,6 +175,9 @@ export function LeadForm({
         maxLength={16} // room for a pasted "+91 98470 12345"
         required
       />
+      {variant === "hero" && (
+        <SelectField id={id("service")} name="service" label={f.service.label} options={f.service.options} placeholder={f.service.placeholder} error={errors.service} required />
+      )}
       {variant === "full" && (
         <>
           <TextField id={id("business")} name="business" label={f.business.label} autoComplete={f.business.autoComplete} error={errors.business} required />
@@ -188,9 +197,9 @@ export function LeadForm({
       <input type="hidden" name="form" value={variant} />
 
       <Button type="submit" variant="accent" size="lg" arrow fullWidth loading={submitting} loadingLabel={f.sending}>
-        {variant === "full" ? f.submit : "Call Me Back"}
+        {variant === "panel" ? "Call Me Back" : f.submit}
       </Button>
-      {variant === "panel" && (
+      {variant !== "full" && (
         <p className="text-[13px] leading-snug text-muted-4">We&apos;ll call you within one working day. No spam, ever.</p>
       )}
     </form>

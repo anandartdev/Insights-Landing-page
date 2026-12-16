@@ -34,21 +34,6 @@ export function Nav() {
           <Logo className="h-7 md:h-8" />
         </a>
 
-        <nav aria-label="On this page" className="hidden md:block">
-          <ul className="flex items-center gap-2">
-            {NAV.links.map((l) => (
-              <li key={l.href}>
-                <a
-                  href={l.href}
-                  className="flex min-h-11 items-center px-3 text-[15px] font-medium text-muted-5 transition-colors duration-200 hover:text-paper"
-                >
-                  {l.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
         <div className="flex items-center gap-2">
           <a
             href={CONTACT.phoneHref}

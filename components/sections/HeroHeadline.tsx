@@ -9,12 +9,11 @@ type VariantKey = keyof typeof HERO.variants;
 
 /** utm_term keywords → headline variant. First match wins. */
 const TERM_RULES: Array<[RegExp, VariantKey]> = [
-  [/web|site|develop|landing|ecommerce|e-commerce/i, "web"],
   [/brand|logo|identity|packag|graphic/i, "brand"],
   [/ads|ppc|google|sem|lead|marketing|campaign/i, "ads"],
 ];
 
-/** `?s=web|brand|ads` wins; otherwise infer from utm_term; otherwise default. */
+/** `?s=brand|ads` wins; otherwise infer from utm_term; otherwise default. */
 export function pickVariant(search: string): VariantKey | null {
   const params = new URLSearchParams(search);
   const s = params.get("s")?.toLowerCase();
