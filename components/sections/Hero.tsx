@@ -7,6 +7,7 @@ import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { CLIENTS, CONTACT, HERO } from "@/lib/content";
 import { MEDIA } from "@/lib/media";
 import { HeroHeadline } from "./HeroHeadline";
+import { HeroMark } from "./HeroMark";
 
 /** Load choreography (seconds): badge → headline chars → copy & CTAs → proof. */
 const T = { badge: 0, headline: 0.1, copy: 0.5, proof: 0.8 } as const;
@@ -30,35 +31,45 @@ export function Hero() {
         <div className="absolute inset-0 bg-ink-0/70" />
       </div>
 
-      <div className="container-page flex flex-1 flex-col items-center justify-center py-12 text-center md:py-16">
-        <div className="hero-in mb-8" style={d(T.badge)}>
-          <p className="bg-accent px-3 py-2 text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-ink">
-            {HERO.badge}
-          </p>
-        </div>
+      {/* Copy left, logo mark right from lg; stacked and centred below that (mark on top) */}
+      <div className="container-page flex flex-1 flex-col items-center justify-center py-12 text-center md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center lg:gap-16 lg:text-left">
+        {/* The logo's H in the accent colour. One element, moved by order */}
+        <HeroMark
+          className="hero-in mb-6 w-[88px] lg:order-2 lg:mb-0 lg:w-[clamp(190px,20vw,290px)] lg:[@media(max-height:760px)]:w-[190px]"
+          style={d(T.badge)}
+        />
 
-        <HeroHeadline delay={T.headline} />
+        {/* At lg the headline shares the row with the mark, so it steps down to stay on two lines */}
+        <div className="flex w-full flex-col items-center lg:order-1 lg:items-start lg:[&_#hero-h]:text-[clamp(3rem,6.2vw,6.25rem)]">
+          <div className="hero-in mb-8" style={d(T.badge)}>
+            <p className="bg-paper px-3 py-2 text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-ink">
+              {HERO.badge}
+            </p>
+          </div>
 
-        <div className="flex w-full flex-col items-center">
-          <p className="hero-in t-lead mt-8 text-balance" style={d(T.copy)}>
-            {HERO.sublinePrefix} <RotatingWord words={HERO.rotatingWords} className="font-semibold text-paper" />
-          </p>
+          <HeroHeadline delay={T.headline} />
 
-          <ul className="hero-in mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2" style={d(T.copy + 0.08)} aria-label="What we do">
-            {HERO.tags.map((t) => (
-              <li key={t} className="t-eyebrow text-muted-5">
-                [ {t} ]
-              </li>
-            ))}
-          </ul>
+          <div className="flex w-full flex-col items-center lg:items-start">
+            <p className="hero-in t-lead mt-8 text-balance" style={d(T.copy)}>
+              {HERO.sublinePrefix} <RotatingWord words={HERO.rotatingWords} className="font-semibold text-paper" />
+            </p>
 
-          <div className="hero-in mt-12 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4" style={d(T.copy + 0.16)}>
-            <Button variant="accent" size="lg" arrow href="#contact">
-              {HERO.primaryCta}
-            </Button>
-            <Button variant="outline" size="lg" dot icon={<WhatsAppIcon />} href={CONTACT.whatsappHref} target="_blank" rel="noopener">
-              {HERO.secondaryCta}
-            </Button>
+            <ul className="hero-in mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start" style={d(T.copy + 0.08)} aria-label="What we do">
+              {HERO.tags.map((t) => (
+                <li key={t} className="t-eyebrow text-muted-5">
+                  [ {t} ]
+                </li>
+              ))}
+            </ul>
+
+            <div className="hero-in mt-12 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 lg:justify-start" style={d(T.copy + 0.16)}>
+              <Button variant="accent" size="lg" arrow href="#contact">
+                {HERO.primaryCta}
+              </Button>
+              <Button variant="outline" size="lg" dot icon={<WhatsAppIcon />} href={CONTACT.whatsappHref} target="_blank" rel="noopener">
+                {HERO.secondaryCta}
+              </Button>
+            </div>
           </div>
         </div>
       </div>

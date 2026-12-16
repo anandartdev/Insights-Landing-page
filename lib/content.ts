@@ -150,10 +150,14 @@ export const SERVICES = {
 export const WORK = {
   eyebrow: "03 — Work",
   title: "Projects that speak for themselves.",
-  reels: [1, 2, 3, 4, 5, 6].map((n) => ({
-    id: `reel-${n}`,
-    src: `/media/reel-${n}.mp4`,
-    label: `Instagram reel ${n}`,
+  // Latest reels from instagram.com/insightsmarketers (downloaded, re-encoded to 540p
+  // muted MP4 + a poster frame each). `href` is the reel on Instagram.
+  reels: ["Dg-MbXZhO4R", "Dgm9zb-BXor", "DgAZShEhpa_", "DfrxL7SBQgH", "DfkTa6kIO48", "DfcSvvqhhKA"].map((code, i) => ({
+    id: `reel-${i + 1}`,
+    src: `/media/reel-${i + 1}.mp4`,
+    poster: `/media/reel-${i + 1}.webp`,
+    href: `https://www.instagram.com/reel/${code}/`,
+    label: `Instagram reel ${i + 1} from Insights Marketers`,
   })),
   cases: [
     { client: "Beyond Borders", logo: "/images/clients/beyond-borders.webp", tags: ["Web App", "Performance Marketing", "SMM"], years: "TBC" },

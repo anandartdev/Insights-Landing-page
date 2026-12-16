@@ -6,7 +6,7 @@ import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { MQ } from "@/lib/motion";
 import { MEDIA } from "@/lib/media";
 
-type Reel = { id: string; src: string; label: string };
+type Reel = { id: string; src: string; poster?: string; href?: string; label: string };
 
 function ArrowButton({ dir, onClick, disabled }: { dir: "prev" | "next"; onClick: () => void; disabled?: boolean }) {
   return (
@@ -86,6 +86,7 @@ export function ReelSlider({ reels }: { reels: Reel[] }) {
                         videos.current[i] = el;
                       }}
                       src={isNear(i) ? r.src : undefined}
+                      poster={r.poster}
                       aria-label={r.label}
                       className="aspect-[9/16] w-full rounded-[24px] bg-ink-3 object-cover"
                       muted

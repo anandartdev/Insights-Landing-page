@@ -43,18 +43,18 @@ export function LogoMarquee({ clients }: { clients: Client[] }) {
         {clients.map((c) => (
           <li
             key={c.name}
-            className="group flex h-24 shrink-0 items-center gap-4 border-r border-hairline px-6"
+            className="group flex h-32 shrink-0 items-center gap-5 border-r border-hairline px-8"
           >
             {MEDIA.clientLogos.ready && c.logo ? (
               <>
-                <ClientLogo src={c.logo} name={c.name} size={48} />
+                <ClientLogo src={c.logo} name={c.name} size={64} />
                 {/* Name is visual only; the image alt already announces it */}
-                <span aria-hidden="true" className="max-w-[16ch] text-[14px] font-medium leading-snug text-muted-4 transition-colors duration-200 group-hover:text-paper">
+                <span aria-hidden="true" className="max-w-[16ch] text-[18px] font-medium leading-snug text-muted-4 transition-colors duration-200 group-hover:text-paper">
                   {c.name}
                 </span>
               </>
             ) : (
-              <span className="text-[14px] font-medium leading-snug text-muted-4 transition-colors duration-200 group-hover:text-paper">
+              <span className="text-[18px] font-medium leading-snug text-muted-4 transition-colors duration-200 group-hover:text-paper">
                 {c.name}
               </span>
             )}
