@@ -10,11 +10,13 @@ import { MEDIA } from "@/lib/media";
 export function Services() {
   return (
     <section id="services" aria-labelledby="services-h" className="section relative isolate overflow-clip bg-ink-2">
-      {/* Background video behind the heading (Phase 6): 20% opacity, grayscale */}
-      <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[480px] opacity-20">
-        <MediaPlaceholder label="services-bg.mp4" ratio="auto" labelCorner className="h-full w-full !border-0" />
-        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-ink-2" />
-      </div>
+      {/* Background video behind the heading: 20% opacity, grayscale (once the file exists) */}
+      {MEDIA.servicesBg.ready && (
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 -z-10 h-[480px] opacity-20">
+          <MediaPlaceholder label="services-bg.mp4" ratio="auto" labelCorner className="h-full w-full !border-0" />
+          <div className="absolute inset-0 bg-gradient-to-b from-transparent to-ink-2" />
+        </div>
+      )}
 
       <div className="container-page">
         <SectionHead id="services-h" eyebrow={SERVICES.eyebrow} title={SERVICES.title} />

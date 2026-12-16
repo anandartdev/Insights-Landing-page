@@ -1,6 +1,7 @@
 import { CountUp } from "@/components/motion/CountUp";
 import { Reveal } from "@/components/motion/Reveal";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { MEDIA } from "@/lib/media";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
 import { SERVICES, TESTIMONIALS, WHY } from "@/lib/content";
@@ -21,14 +22,15 @@ function panelFor(id: string): React.ReactNode {
   switch (id) {
     case "founders":
       return (
-        <div className="grid gap-8 md:grid-cols-[1fr_280px] md:gap-16">
+        <div className={MEDIA.founders.ready ? "grid gap-8 md:grid-cols-[1fr_280px] md:gap-16" : ""}>
           <PanelText heading={tab.heading} body={tab.body} />
-          <MediaPlaceholder label="founders.webp" ratio="4 / 5" />
+          {MEDIA.founders.ready && <MediaPlaceholder label="founders.webp" ratio="4 / 5" />}
         </div>
       );
     case "testimonials":
       return (
         <ul className="grid gap-6 md:grid-cols-3">
+          {/* Only confirmed quotes are shown; empty slots stay out of the page */}
           {TESTIMONIALS.map((t, i) =>
             t ? (
               <li key={i} className="border border-hairline bg-ink-3 p-6">
@@ -41,11 +43,7 @@ function panelFor(id: string): React.ReactNode {
                   </figcaption>
                 </figure>
               </li>
-            ) : (
-              <li key={i} aria-hidden="true" className="border border-dashed border-hairline-strong p-6 font-mono text-[13px] text-muted-4">
-                Testimonial slot {i + 1}: to be supplied
-              </li>
-            ),
+            ) : null,
           )}
         </ul>
       );

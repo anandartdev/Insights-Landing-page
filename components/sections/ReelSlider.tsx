@@ -186,12 +186,12 @@ export function ReelSlider({ reels }: { reels: Reel[] }) {
 
       {/* Source account. */}
       {MEDIA.reels.ready && (
-        <p className="container-page mt-6 text-center text-sm">
+        <p className="container-page mt-4 flex justify-center text-sm">
           <a
             href={CONTACT.social.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="font-semibold text-paper underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:decoration-accent focus-visible:decoration-accent"
+            className="inline-flex min-h-11 items-center font-semibold text-paper underline decoration-hairline-strong underline-offset-4 transition-colors duration-200 hover:decoration-accent focus-visible:decoration-accent"
           >
             @insightsmarketers
             <span aria-hidden="true"> &#8599;</span>

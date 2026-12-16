@@ -27,16 +27,15 @@ export function Work() {
                   </li>
                 ))}
               </ul>
-              <dl className="mt-auto flex gap-8 pt-8 text-[13px]">
-                <div>
-                  <dt className="text-muted-4">Years</dt>
-                  <dd className="mt-1 font-semibold text-paper">{c.years}</dd>
-                </div>
-                <div>
-                  <dt className="text-muted-4">Projects</dt>
-                  <dd className="mt-1 font-semibold text-paper">TBC</dd>
-                </div>
-              </dl>
+              {/* Shown once the founders confirm the figure */}
+              {c.years !== "TBC" && (
+                <dl className="mt-auto flex gap-8 pt-8 text-[13px]">
+                  <div>
+                    <dt className="text-muted-4">Years</dt>
+                    <dd className="mt-1 font-semibold text-paper">{c.years}</dd>
+                  </div>
+                </dl>
+              )}
             </li>
           ))}
         </Reveal>

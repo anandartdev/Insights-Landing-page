@@ -43,7 +43,7 @@ export const HERO = {
   secondaryCta: "WhatsApp Us",
   proof: [
     { value: "60+", label: "brands partnered" },
-    { value: "3", label: "core pillars" },
+    { value: "2", label: "core pillars" },
     { value: "2", label: "founders on every project" },
   ],
 } as const;
@@ -192,9 +192,9 @@ export const WHY = {
     },
   ],
   stats: [
-    { value: 12, suffix: "+", label: "brands" },
-    { value: 12, suffix: "", label: "disciplines" },
-    { value: 3, suffix: "", label: "pillars" },
+    { value: 60, suffix: "+", label: "brands" },
+    { value: 8, suffix: "", label: "disciplines" },
+    { value: 2, suffix: "", label: "pillars" },
     { value: 2, suffix: "", label: "founders" },
   ],
 } as const;

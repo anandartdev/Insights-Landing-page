@@ -3,10 +3,10 @@ import { RotatingWord } from "@/components/motion/RotatingWord";
 import { Button } from "@/components/ui/Button";
 import { ClientLogo } from "@/components/ui/ClientLogo";
 import { WhatsAppIcon } from "@/components/ui/Icons";
-import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
 import { CLIENTS, CONTACT, HERO } from "@/lib/content";
 import { MEDIA } from "@/lib/media";
 import { HeroHeadline } from "./HeroHeadline";
+import { HeroMark } from "./HeroMark";
 import { LeadForm } from "./LeadForm";
 
 /** Load choreography (seconds): badge → headline chars → copy & CTAs → proof. */
@@ -25,9 +25,7 @@ export function Hero() {
       <div className="absolute inset-0 -z-10" aria-hidden="true">
         {MEDIA.hero.ready ? (
           <BgVideo mp4={MEDIA.hero.mp4} webm={MEDIA.hero.webm} poster={MEDIA.hero.poster} priority />
-        ) : (
-          <MediaPlaceholder label="hero.mp4 · grayscale" ratio="auto" labelCorner className="h-full w-full !border-0" />
-        )}
+        ) : null}
         <div className="absolute inset-0 bg-ink-0/70" />
       </div>
 
@@ -35,6 +33,8 @@ export function Hero() {
       <div className="container-page flex flex-1 flex-col items-center justify-center gap-12 py-12 text-center md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-16 lg:text-left">
         {/* At lg the headline shares the row with the form, so it steps down to stay on two lines */}
         <div className="flex w-full flex-col items-center lg:items-start lg:[&_#hero-h]:text-[clamp(3rem,5.4vw,5.5rem)]">
+          {/* The logo's H in the accent colour, above the badge */}
+          <HeroMark className="hero-in mb-6 w-12 md:w-14 lg:w-16 [@media(max-height:760px)]:w-11" style={d(T.badge)} />
           <div className="hero-in mb-8" style={d(T.badge)}>
             <p className="bg-paper px-3 py-2 text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-ink">
               {HERO.badge}
@@ -56,7 +56,7 @@ export function Hero() {
               ))}
             </ul>
 
-            <div className="hero-in mt-12 flex w-full flex-col items-stretch justify-center gap-3 sm:w-auto sm:flex-row sm:items-center sm:gap-4 lg:justify-start" style={d(T.copy + 0.16)}>
+            <div className="hero-in mt-12 hidden w-full flex-col items-stretch justify-center gap-3 sm:flex sm:w-auto sm:flex-row sm:items-center sm:gap-4 lg:justify-start" style={d(T.copy + 0.16)}>
               <Button variant="outline" size="lg" dot icon={<WhatsAppIcon />} href={CONTACT.whatsappHref} target="_blank" rel="noopener">
                 {HERO.secondaryCta}
               </Button>

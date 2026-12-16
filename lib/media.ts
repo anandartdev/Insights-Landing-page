@@ -10,6 +10,7 @@ export const MEDIA = {
     poster: "/media/hero-poster.jpg",
   },
   servicesBg: { ready: false, mp4: "/media/services-bg.mp4" },
+  founders: { ready: false, src: "/images/founders.webp" },
   reels: { ready: true }, // /media/reel-1..6.mp4 + .webp posters
   posts: { ready: false }, // /media/post-1..4.webp
   covers: { ready: true }, // /images/projects/*.webp

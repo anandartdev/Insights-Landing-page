@@ -2,6 +2,7 @@ import { Reveal } from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
 import { PhoneIcon, WhatsAppIcon } from "@/components/ui/Icons";
 import { MediaPlaceholder } from "@/components/ui/MediaPlaceholder";
+import { MEDIA } from "@/lib/media";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { CONTACT, CONTACT_SECTION } from "@/lib/content";
 import { LeadForm } from "./LeadForm";
@@ -16,8 +17,13 @@ export function Contact() {
           </SectionHead>
 
           {/* Founder card */}
-          <div className="mt-12 grid grid-cols-[120px_1fr] items-center gap-6 border border-hairline bg-ink-3 p-4 sm:grid-cols-[160px_1fr]">
-            <MediaPlaceholder label="founders" ratio="4 / 5" />
+          <div
+            className={
+              "mt-12 border border-hairline bg-ink-3 " +
+              (MEDIA.founders.ready ? "grid grid-cols-[120px_1fr] items-center gap-6 p-4 sm:grid-cols-[160px_1fr]" : "p-6")
+            }
+          >
+            {MEDIA.founders.ready && <MediaPlaceholder label="founders" ratio="4 / 5" />}
             <div className="min-w-0">
               <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.12em] text-paper">
                 <span className="ping-dot" aria-hidden="true" />
