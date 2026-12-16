@@ -30,12 +30,12 @@ export function Hero() {
       </div>
 
       {/* Copy left, lead form right from lg; stacked and centred below that (form under the copy) */}
-      <div className="container-page flex flex-1 flex-col items-center justify-center gap-12 py-12 text-center md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-16 lg:text-left">
+      <div className="container-page flex flex-1 flex-col items-center justify-center gap-10 pb-12 pt-8 text-center md:gap-12 md:py-16 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:items-center lg:gap-16 lg:text-left">
         {/* At lg the headline shares the row with the form, so it steps down to stay on two lines */}
         <div className="flex w-full flex-col items-center lg:items-start lg:[&_#hero-h]:text-[clamp(3rem,5.4vw,5.5rem)]">
           {/* The logo's H in the accent colour, above the badge */}
-          <HeroMark className="hero-in mb-6 w-12 md:w-14 lg:w-16 [@media(max-height:760px)]:w-11" style={d(T.badge)} />
-          <div className="hero-in mb-8" style={d(T.badge)}>
+          <HeroMark className="hero-in mb-4 w-10 md:mb-6 md:w-14 lg:w-16 [@media(max-height:760px)]:w-11" style={d(T.badge)} />
+          <div className="hero-in mb-6 md:mb-8" style={d(T.badge)}>
             <p className="bg-paper px-3 py-2 text-[13px] font-semibold uppercase leading-none tracking-[0.12em] text-ink">
               {HERO.badge}
             </p>
@@ -44,11 +44,11 @@ export function Hero() {
           <HeroHeadline delay={T.headline} />
 
           <div className="flex w-full flex-col items-center lg:items-start">
-            <p className="hero-in t-lead mt-8 text-balance" style={d(T.copy)}>
+            <p className="hero-in t-lead mt-6 text-balance md:mt-8" style={d(T.copy)}>
               {HERO.sublinePrefix} <RotatingWord words={HERO.rotatingWords} className="font-semibold text-paper" />
             </p>
 
-            <ul className="hero-in mt-6 flex flex-wrap justify-center gap-x-6 gap-y-2 lg:justify-start" style={d(T.copy + 0.08)} aria-label="What we do">
+            <ul className="hero-in mt-6 hidden flex-wrap sm:flex justify-center gap-x-6 gap-y-2 lg:justify-start" style={d(T.copy + 0.08)} aria-label="What we do">
               {HERO.tags.map((t) => (
                 <li key={t} className="t-eyebrow text-muted-5">
                   [ {t} ]
@@ -65,7 +65,7 @@ export function Hero() {
         </div>
 
         {/* The ad's conversion point: visible on load from lg, right under the copy on phones */}
-        <div id="hero-form" className="hero-in w-full max-w-[440px] border border-hairline bg-ink-2/90 p-6 text-left backdrop-blur-sm md:p-8" style={d(T.copy + 0.24)}>
+        <div id="hero-lead" className="hero-in w-full max-w-[440px] border border-hairline bg-ink-2/90 p-6 text-left backdrop-blur-sm md:p-8" style={d(T.copy + 0.24)}>
           <h2 className="t-h3 mb-2">{HERO.form.title}</h2>
           <p className="mb-6 text-[15px] leading-snug text-muted-5">{HERO.form.intro}</p>
           <LeadForm variant="hero" idPrefix="hero" />

@@ -6,7 +6,7 @@ import { SectionHead } from "@/components/ui/SectionHead";
 import { Tabs, type TabItem } from "@/components/ui/Tabs";
 import { SERVICES, TESTIMONIALS, WHY } from "@/lib/content";
 
-const DISCIPLINES = SERVICES.pillars.flatMap((p) => p.items);
+const DISCIPLINES = SERVICES.pillars.flatMap((p) => p.items.map((it) => it.name));
 
 function PanelText({ heading, body }: { heading: string; body?: string }) {
   return (

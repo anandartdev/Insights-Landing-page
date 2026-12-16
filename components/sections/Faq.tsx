@@ -3,10 +3,13 @@ import { Accordion } from "@/components/ui/Accordion";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { FAQ } from "@/lib/content";
 
+/** Answers still marked TBC stay off the page (and out of the search snippet) until confirmed. */
+const ITEMS = FAQ.items.filter((it) => !("tbc" in it && it.tbc));
+
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: FAQ.items.map((it) => ({
+  mainEntity: ITEMS.map((it) => ({
     "@type": "Question",
     name: it.q,
     acceptedAnswer: { "@type": "Answer", text: it.a },
@@ -23,7 +26,7 @@ export function Faq() {
         <Reveal stagger={false}>
           <Accordion
             name="faq"
-            items={FAQ.items.map((it, i) => ({
+            items={ITEMS.map((it, i) => ({
               id: `faq-${i}`,
               title: it.q,
               content: <p className="t-body text-muted-5">{it.a}</p>,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import { Button } from "@/components/ui/Button";
 import { SectionHead } from "@/components/ui/SectionHead";
 import { PROCESS } from "@/lib/content";
 import { MQ, ScrollTrigger, gsap, useGSAP } from "@/lib/motion";
@@ -89,6 +90,14 @@ export function Process() {
             </li>
           ))}
         </ol>
+
+        {/* Removes the "what happens if I fill this in?" doubt right before the contact form */}
+        <div className="mt-16 flex flex-col items-start gap-6 border-t border-hairline pt-8 md:flex-row md:items-center md:justify-between">
+          <p className="t-lead max-w-[52ch] text-paper">{PROCESS.next}</p>
+          <Button variant="accent" arrow href="#contact" className="shrink-0">
+            {PROCESS.cta}
+          </Button>
+        </div>
       </div>
     </section>
   );

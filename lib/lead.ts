@@ -7,11 +7,11 @@
  * `_gotcha` honeypot field is filled.
  */
 
-export type LeadField = "name" | "phone" | "business" | "service" | "message";
+export type LeadField = "name" | "phone" | "business" | "industry" | "service" | "message";
 export type LeadValues = Partial<Record<LeadField, string>>;
 export type LeadErrors = Partial<Record<LeadField, string>>;
 
-const MESSAGES: Record<Exclude<LeadField, "message">, string> = {
+const MESSAGES: Record<Exclude<LeadField, "message" | "industry">, string> = {
   name: "Please enter your name.",
   phone: "Enter a 10-digit mobile number, e.g. 98765 43210.",
   business: "Please enter your business name.",
@@ -91,6 +91,7 @@ export async function submitLead(values: LeadValues, attribution: Attribution, f
     name: values.name?.trim(),
     phone: `+91 ${normalisePhone(values.phone ?? "")}`,
     business: values.business?.trim() || undefined,
+    industry: values.industry || undefined,
     service: values.service || undefined,
     message: values.message?.trim() || undefined,
     form,

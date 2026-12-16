@@ -16,7 +16,7 @@ type Status = "idle" | "submitting" | "success" | "error";
 type Variant = "full" | "panel" | "hero";
 
 const FIELDS: Record<Variant, readonly LeadField[]> = {
-  full: ["name", "phone", "business", "service", "message"],
+  full: ["name", "phone", "business", "industry", "service", "message"],
   hero: ["name", "phone", "service"],
   panel: ["name", "phone"],
 };
@@ -181,6 +181,7 @@ export function LeadForm({
       {variant === "full" && (
         <>
           <TextField id={id("business")} name="business" label={f.business.label} autoComplete={f.business.autoComplete} error={errors.business} required />
+          <SelectField id={id("industry")} name="industry" label={f.industry.label} options={f.industry.options} placeholder={f.industry.placeholder} optionalLabel={f.message.optional} />
           <SelectField id={id("service")} name="service" label={f.service.label} options={f.service.options} placeholder={f.service.placeholder} error={errors.service} required />
           <TextAreaField id={id("message")} name="message" label={f.message.label} optionalLabel={f.message.optional} />
         </>
@@ -199,9 +200,7 @@ export function LeadForm({
       <Button type="submit" variant="accent" size="lg" arrow fullWidth loading={submitting} loadingLabel={f.sending}>
         {variant === "panel" ? "Call Me Back" : f.submit}
       </Button>
-      {variant !== "full" && (
-        <p className="text-[13px] leading-snug text-muted-4">We&apos;ll call you within one working day. No spam, ever.</p>
-      )}
+      <p className="text-[13px] leading-snug text-muted-4">{f.privacy}</p>
     </form>
   );
 }

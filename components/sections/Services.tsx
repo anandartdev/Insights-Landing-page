@@ -40,9 +40,12 @@ export function Services() {
 
                 <ul className="mt-8 border-t border-hairline">
                   {p.items.map((item) => (
-                    <li key={item} className="flex items-center gap-3 border-b border-hairline py-3 text-[17px]">
-                      <ArrowUpRight className="shrink-0 text-accent" />
-                      {item}
+                    <li key={item.name} className="flex gap-3 border-b border-hairline py-3">
+                      <ArrowUpRight className="mt-1.5 shrink-0 text-accent" />
+                      <span>
+                        <span className="block text-[17px] font-semibold text-paper">{item.name}</span>
+                        <span className="mt-0.5 block text-[15px] leading-snug text-muted-5">{item.benefit}</span>
+                      </span>
                     </li>
                   ))}
                 </ul>

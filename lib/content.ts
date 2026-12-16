@@ -88,18 +88,22 @@ export const PAIN = {
     {
       title: "Spending without seeing returns?",
       body: "Your budget should create enquiries, not just likes and impressions.",
+      fix: "We track spend against real enquiries and calls, and move budget to what converts.",
     },
     {
       title: "Competitors getting noticed first?",
       body: "A great business means little if customers can't find it.",
+      fix: "We put you in front of people searching for what you sell, on Google, Instagram and Facebook.",
     },
     {
       title: "Getting enquiries, but not customers?",
       body: "More leads don't mean more sales. Quality matters.",
+      fix: "We aim ads at buyers, not browsers, and shape the offer and form to bring serious enquiries.",
     },
     {
       title: "Tired of chasing your agency?",
       body: "Work directly with the people doing your strategy, creative and execution.",
+      fix: "A founder runs your account and answers your calls. No relays.",
     },
   ],
   closing: "We build strategies that turn attention into business.",
@@ -119,7 +123,13 @@ export const SERVICES = {
       id: "marketing",
       name: "Marketing",
       tagline: "Campaigns that convert.",
-      items: ["Social Media Marketing", "Google Ads (SEM)", "SEO", "Content Marketing", "Video Production"],
+      items: [
+        { name: "Social Media Marketing", benefit: "Consistent posts and reels that keep you top of mind." },
+        { name: "Google Ads (SEM)", benefit: "Show up the moment someone searches for what you sell." },
+        { name: "SEO", benefit: "Rank for the searches your customers already make." },
+        { name: "Content Marketing", benefit: "Content that answers buyers' questions and builds trust." },
+        { name: "Video Production", benefit: "Reels and videos that stop the scroll." },
+      ],
       cover: "/images/projects/performance-marketing-cover.webp",
       coverAlt: "Performance marketing campaign dashboard for an Insights Marketers client",
     },
@@ -127,7 +137,11 @@ export const SERVICES = {
       id: "branding",
       name: "Branding",
       tagline: "Identity with intention.",
-      items: ["Corporate Branding & Identity", "Packaging Design", "Graphic Design"],
+      items: [
+        { name: "Corporate Branding & Identity", benefit: "A name, logo and look people recognise and remember." },
+        { name: "Packaging Design", benefit: "Packs that stand out on the shelf and in the photo." },
+        { name: "Graphic Design", benefit: "Ads, posts and print that all look like one brand." },
+      ],
       cover: "/images/projects/brand-identity.webp",
       coverAlt: "Brand identity system designed by Insights Marketers",
     },
@@ -208,6 +222,8 @@ export const PROCESS = {
     { name: "Execute", body: "Campaigns, creative and content brought to life." },
     { name: "Optimise", body: "Measure, refine and improve every month." },
   ],
+  next: "What happens after you get in touch: a founder calls you within one working day. That call is step 01.",
+  cta: "Start With Step 01",
 } as const;
 
 export const CONTACT_SECTION = {
@@ -221,6 +237,12 @@ export const CONTACT_SECTION = {
     name: { label: "Name", autoComplete: "name" },
     phone: { label: "Phone", prefix: "+91", hint: "10-digit mobile number" },
     business: { label: "Business name", autoComplete: "organization" },
+    industry: {
+      label: "Business type",
+      placeholder: "Choose one",
+      options: ["Education & Study Abroad", "Animation & Training", "Engineering", "Real Estate", "F&B / Hospitality", "Retail", "Other"],
+    },
+    privacy: "We'll call you within one working day. No spam, ever.",
     service: {
       label: "Service needed",
       placeholder: "Choose one",
@@ -262,6 +284,13 @@ export const FAQ = {
       q: "Do you work outside Kochi?",
       a: "Yes, across Kerala and beyond. We work with brands in Thrissur, Calicut, Kannur, Thiruvananthapuram and Bengaluru.",
     },
+    {
+      q: "Which industries do you work with?",
+      a: "Education and study abroad, animation and training institutes, engineering, real estate, food and hospitality, and retail.",
+    },
+    // TBC: hidden on the page until the founders confirm the answer.
+    { q: "Is there a minimum contract?", a: "TBC", tbc: true },
+    { q: "How do you report results?", a: "TBC", tbc: true },
   ],
 } as const;
 

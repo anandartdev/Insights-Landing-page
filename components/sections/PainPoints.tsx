@@ -23,7 +23,13 @@ export function PainPoints() {
                 {String(i + 1).padStart(2, "0")}
               </span>
               <h3 className="t-h3">{p.title}</h3>
-              <p className="t-body text-muted-1">{p.body}</p>
+              <div className="col-start-2 lg:col-start-3">
+                <p className="t-body text-muted-1">{p.body}</p>
+                <p className="t-body mt-3 text-ink">
+                  <span className="font-semibold">How we fix it: </span>
+                  {p.fix}
+                </p>
+              </div>
             </li>
           ))}
         </Reveal>
